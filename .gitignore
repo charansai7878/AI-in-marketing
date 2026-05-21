@@ -1,5 +1,5 @@
 # Environments and Secrets
-**/customer-persona-builder/.env
+.env
 
 # Python Caches and Bytecode
 **/__pycache__/
