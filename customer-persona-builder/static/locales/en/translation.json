@@ -1,0 +1,15 @@
+{
+  "title": "Customer Persona Builder",
+  "generatePersona": "✦ Generate Persona",
+  "refinePersona": "Refine →",
+  "errorIcon": "⚠",
+  "errorMessage": "An error occurred",
+  "next": "Next",
+  "back": "Back",
+  "step1": "Business Info",
+  "step2": "Customer Demographics",
+  "step3": "Behaviour & Goals",
+  "step4": "Generate Persona",
+  "aiSuggestions": "AI Suggestions",
+  "analytics": "Analytics"
+}

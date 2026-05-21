@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Persona Builder · AI Marketing Intelligence</title>
+  <meta name="description" content="Transform raw business inputs into richly detailed customer personas with AI. Powered by Groq." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<!-- i18next for multilingual UI -->
+<script src="https://unpkg.com/i18next@23.8.2/i18next.min.js"></script>
+<script src="https://unpkg.com/i18next-browser-languagedetector@7.0.1/i18nextBrowserLanguageDetector.min.js"></script>
+<script src="https://unpkg.com/i18next-http-backend@2.2.0/i18nextHttpBackend.min.js"></script>
+
+<body>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">PersonaIQ</span>
+        <span class="brand-tag">AI Marketing Intelligence</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#form-section" class="nav-link">Build Persona</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+      <!-- Language Selector -->
+<select id="langSelect" class="lang-select" style="margin-left: auto;">
+  <option value="en">English</option>
+  <option value="te">తెలుగు</option>
+  <option value="hi">हिन्दी</option>
+</select>
+
+    </div>
+  </header>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">AI-Powered · Data-Driven · Actionable</div>
+      <h1 class="hero-title">
+        Know Your Customer<br />
+        <em>Like Never Before</em>
+      </h1>
+      <p class="hero-subtitle">
+        Transform raw business inputs into richly detailed customer personas—
+        complete with demographics, psychographics, pain points, and actionable
+        marketing strategies. Powered by Groq AI.
+      </p>
+      <a href="#form-section" class="btn-primary">
+        Build Your Persona <span class="btn-arrow">→</span>
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="persona-card-preview">
+        <div class="preview-avatar">🎯</div>
+        <div class="preview-info">
+          <div class="preview-name">Alex Mercer</div>
+          <div class="preview-role">The Strategic Entrepreneur</div>
+          <div class="preview-tags">
+            <span>34 · Mumbai</span>
+            <span>₹18L/yr</span>
+            <span>Founder</span>
+          </div>
+        </div>
+        <div class="preview-bars">
+          <div class="bar-row"><span>Brand Loyalty</span><div class="bar"><div class="bar-fill" style="width:78%"></div></div></div>
+          <div class="bar-row"><span>Digital Savvy</span><div class="bar"><div class="bar-fill" style="width:92%"></div></div></div>
+          <div class="bar-row"><span>Price Sensitivity</span><div class="bar"><div class="bar-fill" style="width:45%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ HOW IT WORKS ═══════════ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-label">Process</div>
+      <h2 class="section-title">Three Steps to Clarity</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📋</div>
+          <h3>Input Your Data</h3>
+          <p>Fill in structured details about your business, target segment, and existing customer knowledge.</p>
+        </div>
+        <div class="step-connector">——</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">🧠</div>
+          <h3>AI Synthesises</h3>
+          <p>Groq AI analyses your inputs and generates a comprehensive, evidence-based persona profile.</p>
+        </div>
+        <div class="step-connector">——</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🚀</div>
+          <h3>Act on Insights</h3>
+          <p>Use the persona to craft targeted campaigns, sharper messaging, and stronger marketing strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ MULTI-STEP FORM ═══════════ -->
+  <section class="form-section" id="form-section">
+    <div class="container">
+      <div class="section-label">Builder</div>
+      <h2 class="section-title">Generate Your Persona</h2>
+
+      <!-- PROGRESS BAR -->
+      <div class="wizard-progress" id="wizardProgress">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-steps">
+          <div class="progress-step active" id="pStep1" data-step="1">
+            <div class="ps-circle">🏢</div>
+            <div class="ps-label">Business Info</div>
+          </div>
+          <div class="progress-step" id="pStep2" data-step="2">
+            <div class="ps-circle">👤</div>
+            <div class="ps-label">Demographics</div>
+          </div>
+          <div class="progress-step" id="pStep3" data-step="3">
+            <div class="ps-circle">🧩</div>
+            <div class="ps-label">Behaviour & Goals</div>
+          </div>
+          <div class="progress-step" id="pStep4" data-step="4">
+            <div class="ps-circle">✦</div>
+            <div class="ps-label">Generate</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="personaForm" class="persona-form wizard-form" autocomplete="off">
+
+        <!-- ── STEP 1: Business Info ── -->
+        <div class="wizard-step" id="step1" data-step="1">
+          <div class="step-header">
+            <div class="step-header-icon">🏢</div>
+            <div>
+              <div class="step-header-label">Step 1 of 4</div>
+              <div class="step-header-title">Business Information</div>
+              <div class="step-header-sub">Tell us about your company and what you offer.</div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="business_name">Business Name <span class="required">*</span></label>
+              <input type="text" id="business_name" name="business_name" placeholder="e.g. BrandBoost Agency" required />
+            </div>
+            <div class="form-field">
+              <label for="industry">Industry <span class="required">*</span></label>
+              <input type="text" id="industry" name="industry" placeholder="e.g. SaaS, E-commerce, Healthcare" required data-suggest="industry" />
+              <div class="suggest-box" id="suggest-industry"></div>
+            </div>
+            <div class="form-field span-2">
+              <label for="product_service">Product / Service <span class="required">*</span></label>
+              <input type="text" id="product_service" name="product_service" placeholder="e.g. AI-powered email marketing platform for small businesses" required data-suggest="product_service" />
+              <div class="suggest-box" id="suggest-product_service"></div>
+            </div>
+            <div class="form-field span-2">
+              <label for="target_market">Target Market Description</label>
+              <input type="text" id="target_market" name="target_market" placeholder="e.g. Small business owners in Tier 1 Indian cities, 25–45 years old" data-suggest="target_market" />
+              <div class="suggest-box" id="suggest-target_market"></div>
+            </div>
+          </div>
+          <div class="wizard-nav">
+            <div></div>
+            <button type="button" class="btn-next" id="next1" onclick="goToStep(2)">
+              Next: Demographics <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 2: Demographics ── -->
+        <div class="wizard-step hidden" id="step2" data-step="2">
+          <div class="step-header">
+            <div class="step-header-icon">👤</div>
+            <div>
+              <div class="step-header-label">Step 2 of 4</div>
+              <div class="step-header-title">Customer Demographics</div>
+              <div class="step-header-sub">Define who your customers are.</div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="age_range">Age Range</label>
+              <select id="age_range" name="age_range">
+                <option value="">Select age range</option>
+                <option>18–24</option>
+                <option>25–34</option>
+                <option>35–44</option>
+                <option>45–54</option>
+                <option>55–64</option>
+                <option>65+</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Non-binary</option>
+                <option>Mixed / All genders</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="income_range">Income Range</label>
+              <select id="income_range" name="income_range">
+                <option value="">Select income range</option>
+                <option>Below ₹3L / $20K</option>
+                <option>₹3L–6L / $20K–40K</option>
+                <option>₹6L–12L / $40K–80K</option>
+                <option>₹12L–25L / $80K–150K</option>
+                <option>₹25L+ / $150K+</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="education">Education Level</label>
+              <select id="education" name="education">
+                <option value="">Select education</option>
+                <option>High School</option>
+                <option>Diploma / Vocational</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>Doctorate / PhD</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="location">Location / Region</label>
+              <input type="text" id="location" name="location" placeholder="e.g. Metro cities, South India, Urban US" data-suggest="location" />
+              <div class="suggest-box" id="suggest-location"></div>
+            </div>
+            <div class="form-field">
+              <label for="occupation">Occupation / Role</label>
+              <input type="text" id="occupation" name="occupation" placeholder="e.g. Founder, Marketing Manager, Freelancer" data-suggest="occupation" />
+              <div class="suggest-box" id="suggest-occupation"></div>
+            </div>
+          </div>
+          <div class="wizard-nav">
+            <button type="button" class="btn-back" onclick="goToStep(1)">
+              <span>←</span> Back
+            </button>
+            <button type="button" class="btn-next" onclick="goToStep(3)">
+              Next: Behaviour &amp; Goals <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 3: Behaviour & Goals ── -->
+        <div class="wizard-step hidden" id="step3" data-step="3">
+          <div class="step-header">
+            <div class="step-header-icon">🧩</div>
+            <div>
+              <div class="step-header-label">Step 3 of 4</div>
+              <div class="step-header-title">Behaviour &amp; Goals</div>
+              <div class="step-header-sub">Understand their motivations, pain points, and buying habits.</div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field span-2">
+              <label for="goals">Goals &amp; Aspirations</label>
+              <textarea id="goals" name="goals" rows="2" placeholder="What does your customer want to achieve? e.g. grow their business, save time, improve ROI..." data-suggest="goals"></textarea>
+              <div class="suggest-box" id="suggest-goals"></div>
+            </div>
+            <div class="form-field span-2">
+              <label for="pain_points">Pain Points &amp; Frustrations</label>
+              <textarea id="pain_points" name="pain_points" rows="2" placeholder="What are their biggest challenges? e.g. inconsistent leads, manual processes, high ad costs..." data-suggest="pain_points"></textarea>
+              <div class="suggest-box" id="suggest-pain_points"></div>
+            </div>
+            <div class="form-field span-2">
+              <label for="buying_triggers">Buying Triggers</label>
+              <textarea id="buying_triggers" name="buying_triggers" rows="2" placeholder="What compels them to make a purchase? e.g. free trial, peer recommendation, ROI guarantee..." data-suggest="buying_triggers"></textarea>
+              <div class="suggest-box" id="suggest-buying_triggers"></div>
+            </div>
+            <div class="form-field">
+              <label for="preferred_channels">Preferred Channels</label>
+              <input type="text" id="preferred_channels" name="preferred_channels" placeholder="e.g. LinkedIn, Email, YouTube, Instagram" data-suggest="preferred_channels" />
+              <div class="suggest-box" id="suggest-preferred_channels"></div>
+            </div>
+            <div class="form-field">
+              <label for="brand_preferences">Brand Preferences</label>
+              <input type="text" id="brand_preferences" name="brand_preferences" placeholder="e.g. Prefers Indian brands, trusts established SaaS tools" data-suggest="brand_preferences" />
+              <div class="suggest-box" id="suggest-brand_preferences"></div>
+            </div>
+            <div class="form-field span-2">
+              <label for="additional_notes">Additional Notes</label>
+              <textarea id="additional_notes" name="additional_notes" rows="2" placeholder="Any other relevant information about this customer segment..." data-suggest="additional_notes"></textarea>
+              <div class="suggest-box" id="suggest-additional_notes"></div>
+            </div>
+          </div>
+          <div class="wizard-nav">
+            <button type="button" class="btn-back" onclick="goToStep(2)">
+              <span>←</span> Back
+            </button>
+            <button type="button" class="btn-next" onclick="goToStep(4)">
+              Review &amp; Generate <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── STEP 4: Review & Generate ── -->
+        <div class="wizard-step hidden" id="step4" data-step="4">
+          <div class="step-header">
+            <div class="step-header-icon">✦</div>
+            <div>
+              <div class="step-header-label">Step 4 of 4</div>
+              <div class="step-header-title">Review &amp; Generate</div>
+              <div class="step-header-sub">Confirm your inputs and generate your AI-powered persona.</div>
+            </div>
+          </div>
+
+          <!-- Review Summary -->
+          <div class="review-grid" id="reviewGrid">
+            <div class="review-card" id="reviewBusiness">
+              <div class="review-card-head">
+                <span>🏢</span> Business Info
+                <button type="button" class="btn-edit" onclick="goToStep(1)">Edit</button>
+              </div>
+              <div class="review-card-body" id="reviewBusinessBody"></div>
+            </div>
+            <div class="review-card" id="reviewDemographics">
+              <div class="review-card-head">
+                <span>👤</span> Demographics
+                <button type="button" class="btn-edit" onclick="goToStep(2)">Edit</button>
+              </div>
+              <div class="review-card-body" id="reviewDemoBody"></div>
+            </div>
+            <div class="review-card span-2" id="reviewBehaviour">
+              <div class="review-card-head">
+                <span>🧩</span> Behaviour &amp; Goals
+                <button type="button" class="btn-edit" onclick="goToStep(3)">Edit</button>
+              </div>
+              <div class="review-card-body" id="reviewBehBody"></div>
+            </div>
+          </div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn-back" onclick="goToStep(3)">
+              <span>←</span> Back
+            </button>
+            <button type="submit" class="btn-generate" id="generateBtn">
+              <span class="btn-text" data-i18n="generatePersona">✦ Generate Persona</span>
+              <span class="btn-loader hidden">
+                <span class="spinner"></span> Generating...
+              </span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════ ERROR BANNER ═══════════ -->
+  <div id="errorBanner" class="error-banner hidden">
+    <span class="error-icon">⚠</span>
+    <span id="errorMessage"></span>
+    <button onclick="document.getElementById('errorBanner').classList.add('hidden')">×</button>
+  </div>
+
+  <!-- ═══════════ PERSONA OUTPUT ═══════════ -->
+  <section class="persona-output hidden" id="personaOutput">
+    <div class="container">
+      <div class="section-label">Generated Persona</div>
+      <h2 class="section-title" id="outputTitle">Meet Your Customer</h2>
+
+      <div class="persona-card" id="personaCard">
+
+        <!-- TOP CARD -->
+        <div class="persona-hero">
+          <div class="persona-avatar" id="pAvatar">🎯</div>
+          <div class="persona-identity">
+            <h2 id="pName">—</h2>
+            <div class="persona-tagline" id="pTagline">—</div>
+            <div class="persona-demo-tags" id="pDemoTags"></div>
+          </div>
+          <blockquote class="persona-quote" id="pQuote">"..."</blockquote>
+        </div>
+
+        <!-- DETAILS GRID -->
+        <div class="persona-body">
+
+          <!-- Demographics -->
+          <div class="persona-section">
+            <div class="section-head"><span>👤</span> Demographics</div>
+            <div class="detail-list" id="pDemographics"></div>
+          </div>
+
+          <!-- Psychographics -->
+          <div class="persona-section">
+            <div class="section-head"><span>🧠</span> Psychographics</div>
+            <div class="tag-group" id="pTraits"></div>
+            <p id="pLifestyle" class="lifestyle-text"></p>
+          </div>
+
+          <!-- Goals -->
+          <div class="persona-section">
+            <div class="section-head"><span>🎯</span> Goals &amp; Motivations</div>
+            <div class="tag-group goals" id="pGoals"></div>
+            <p id="pMotivation" class="muted-text"></p>
+          </div>
+
+          <!-- Pain Points -->
+          <div class="persona-section">
+            <div class="section-head"><span>⚡</span> Pain Points</div>
+            <div class="tag-group pain" id="pPains"></div>
+            <p id="pChallenge" class="muted-text"></p>
+          </div>
+
+          <!-- Buying Behaviour -->
+          <div class="persona-section span-2">
+            <div class="section-head"><span>🛒</span> Buying Behaviour</div>
+            <div class="behavior-grid" id="pBehavior"></div>
+          </div>
+
+          <!-- Communication -->
+          <div class="persona-section">
+            <div class="section-head"><span>📣</span> Communication</div>
+            <div class="detail-list" id="pComms"></div>
+          </div>
+
+          <!-- Marketing Recommendations -->
+          <div class="persona-section">
+            <div class="section-head"><span>🚀</span> Marketing Recommendations</div>
+            <div class="recommendation-list" id="pMarketing"></div>
+          </div>
+
+          <!-- Market Insights -->
+          <div class="persona-section span-2">
+            <div class="section-head"><span>🌍</span> Market Insights</div>
+            <div class="market-grid" id="pMarketInsights"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══════════ VISUAL ANALYTICS DASHBOARD ═══════════ -->
+      <div class="analytics-dashboard" id="analyticsDashboard">
+        <div class="section-label">Analytics</div>
+        <h2 class="section-title">Visual Insights</h2>
+        <div class="charts-grid">
+
+          <!-- Personality Radar -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-icon">🧠</span>
+              <div>
+                <div class="chart-title">Personality Profile</div>
+                <div class="chart-subtitle">Big Five personality traits analysis</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartPersonality"></canvas>
+            </div>
+          </div>
+
+          <!-- Channel Usage Doughnut -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-icon">📣</span>
+              <div>
+                <div class="chart-title">Channel Usage</div>
+                <div class="chart-subtitle">Where this persona spends their time</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartChannels"></canvas>
+            </div>
+          </div>
+
+          <!-- Behaviour Metrics Bar -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-icon">📊</span>
+              <div>
+                <div class="chart-title">Behaviour Metrics</div>
+                <div class="chart-subtitle">Key behavioural indicators (0–100)</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap chart-canvas-wide">
+              <canvas id="chartBehaviour"></canvas>
+            </div>
+          </div>
+
+          <!-- Audience Segments Pie -->
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <span class="chart-icon">🎯</span>
+              <div>
+                <div class="chart-title">Audience Segments</div>
+                <div class="chart-subtitle">Distribution of market segments</div>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartAudience"></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- REFINE SECTION -->
+      <div class="refine-section">
+        <div class="refine-header">
+          <span>✏️</span>
+          <span>Refine This Persona</span>
+        </div>
+        <div class="refine-input-row">
+          <textarea id="refineFeedback" placeholder="E.g. Make her more tech-savvy, adjust the income to reflect a startup founder in Bangalore, add more specific pain points around hiring..." rows="2"></textarea>
+          <button class="btn-refine" id="refineBtn">Refine →</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>◈ PersonaIQ · AI-Powered Customer Intelligence</span>
+      <span>Built with Groq AI · Assigned by Vishnu Vardhan</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════ AI CHATBOT ═══════════ -->
+  <div class="chat-widget closed" id="chatWidget">
+    <div class="chat-header" id="chatHeader" onclick="document.getElementById('chatWidget').classList.toggle('closed')">
+      <span>🤖 AI Marketing Assistant</span>
+      <button class="chat-toggle">↕</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-message bot">Hello! I'm your AI Marketing Assistant. Ask me anything about your persona, competitors, or marketing strategy.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Ask a question..." />
+      <button id="chatSendBtn">➤</button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

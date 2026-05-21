@@ -1,0 +1,11 @@
+# Environments and Secrets
+**/customer-persona-builder/.env
+
+# Python Caches and Bytecode
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+
+# Local user/OS files
+.DS_Store
+Thumbs.db
